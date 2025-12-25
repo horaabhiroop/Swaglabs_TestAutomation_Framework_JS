@@ -1,6 +1,7 @@
 const AbstractBasePage = require('../basepage/AbstractBasePage');
 const WaitUtil = require('../utils/WaitUtil');
 const ProductsPage = require('./ProductsPage');
+const Constants = require('../utils/Constants');
 
 /**
  * LoginPage class representing the login page and its interactions.
@@ -34,10 +35,12 @@ class LoginPage extends AbstractBasePage {
     }
 
     /**
-     * Clicks the login button.
+     * Clicks the login button and waits for navigation.
      */
     async clickLoginBtn() {
         await this.page.click(this.LOGIN_BTN);
+        // Wait for navigation to products page
+        await this.page.waitForURL('**/inventory.html', { timeout: Constants.getTimeout() });
     }
 
     /**
@@ -45,9 +48,14 @@ class LoginPage extends AbstractBasePage {
      * @returns {Promise<ProductsPage|null>} ProductsPage instance if login successful, null otherwise
      */
     async isLoginSuccessful() {
-        const productsPage = new ProductsPage(this.page);
-        const isDisplayed = await productsPage.waitForPageToLoad().then(() => true).catch(() => false);
-        return isDisplayed ? productsPage : null;
+        try {
+            const productsPage = new ProductsPage(this.page);
+            await productsPage.waitForPageToLoad();
+            return productsPage;
+        } catch (error) {
+            console.error('Login verification failed:', error);
+            return null;
+        }
     }
 }
 

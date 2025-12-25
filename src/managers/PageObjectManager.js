@@ -1,6 +1,6 @@
 /**
  * Page Object Manager to manage and provide instances of all page objects.
- * Uses lazy initialization pattern for efficient memory usage.
+ * 
  */
 class PageObjectManager {
     constructor(page) {

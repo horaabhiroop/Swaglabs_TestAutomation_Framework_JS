@@ -1,6 +1,6 @@
 /**
  * DriverFactory class to manage browser/page instances in a thread-safe manner.
- * Uses AsyncLocalStorage for async context management (similar to ThreadLocal in Java).
+ * Uses AsyncLocalStorage for async context management 
  */
 const { AsyncLocalStorage } = require('async_hooks');
 

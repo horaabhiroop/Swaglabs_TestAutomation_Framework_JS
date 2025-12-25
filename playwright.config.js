@@ -26,7 +26,10 @@ module.exports = defineConfig({
   projects: [
     {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      use: { 
+        ...devices['Desktop Chrome'],
+        slowMo: process.env.SLOW_MO ? parseInt(process.env.SLOW_MO) : 500, // Slow down actions by 500ms
+      },
     },
     // Uncomment to add more browsers
     // {

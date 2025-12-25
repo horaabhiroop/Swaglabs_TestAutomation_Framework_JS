@@ -1,6 +1,7 @@
 const AbstractBasePage = require('../basepage/AbstractBasePage');
 const WaitUtil = require('../utils/WaitUtil');
 const CartPage = require('./CartPage');
+const Constants = require('../utils/Constants');
 
 /**
  * ProductsPage class representing the products page and its interactions.
@@ -19,7 +20,9 @@ class ProductsPage extends AbstractBasePage {
      * @returns {Promise<import('@playwright/test').Locator>} Inventory container element
      */
     async waitForPageToLoad() {
-        return await WaitUtil.waitForElementToBeVisible(this.page, this.INVENTORY_CONTAINER);
+        const locator = this.page.locator(this.INVENTORY_CONTAINER).first();
+        await locator.waitFor({ state: 'visible', timeout: Constants.getTimeout() });
+        return locator;
     }
 
     /**
