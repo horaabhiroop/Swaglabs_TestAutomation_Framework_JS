@@ -1,0 +1,31 @@
+{
+  "name": "swaglabs-test-automation-framework",
+  "version": "1.0.0",
+  "description": "Test Automation Framework for Swag Labs using Playwright and JavaScript",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "test:ui": "playwright test --ui",
+    "test:report": "playwright show-report",
+    "install:browsers": "playwright install"
+  },
+  "keywords": [
+    "playwright",
+    "test-automation",
+    "selenium",
+    "e2e-testing"
+  ],
+  "author": "Abhiroop Hora",
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.40.0",
+    "allure-playwright": "^2.9.2"
+  },
+  "dependencies": {
+    "dotenv": "^16.3.1",
+    "js-yaml": "^4.1.0"
+  }
+}
+

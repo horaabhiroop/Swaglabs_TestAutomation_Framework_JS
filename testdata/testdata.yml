@@ -1,0 +1,9 @@
+credentials:
+  username: standard_user
+  password: secret_sauce
+
+user_details:
+  firstname: Abhiroop
+  lastname: Hora
+  zipcode: "700001"
+
